@@ -1,66 +1,171 @@
-## Foundry
+# ERC20 Token Project
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A professional Ethereum smart contract project for deploying and testing ERC20 tokens using [Foundry](https://book.getfoundry.sh/), a fast, modular toolkit for Ethereum application development.
 
-Foundry consists of:
+---
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Table of Contents
 
-## Documentation
+- [Overview](#overview)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Usage](#usage)
+  - [Build Contracts](#build-contracts)
+  - [Run Tests](#run-tests)
+  - [Format Code](#format-code)
+  - [Local Node (Anvil)](#local-node-anvil)
+  - [Deploy Contracts](#deploy-contracts)
+  - [Interact with Contracts (Cast)](#interact-with-contracts-cast)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [References](#references)
 
-https://book.getfoundry.sh/
+---
+
+## Overview
+
+This project demonstrates the implementation, deployment, and testing of ERC20 tokens using Solidity and Foundry. It includes:
+
+- A standard ERC20 token contract (`OurToken`)
+- A manual ERC20-like contract (`ManualToken`)
+- Deployment scripts
+- Automated tests
+
+---
+
+## Features
+
+- **ERC20 Token Implementation:** Based on OpenZeppelin's secure ERC20 standard.
+- **Manual Token Example:** For educational purposes, a manually implemented token contract.
+- **Automated Testing:** Comprehensive tests using Foundry's Forge framework.
+- **Deployment Scripts:** Easily deploy contracts to local or public networks.
+- **Gas Reporting:** Analyze gas usage with snapshots.
+- **Formatting:** Enforce consistent code style.
+
+---
+
+## Project Structure
+
+```
+.
+├── src/
+│   ├── OurToken.sol         # ERC20 token contract
+│   └── ManualToken.sol      # Manual token contract (educational)
+├── script/
+│   └── DeployOurToken.s.sol # Deployment script
+├── test/
+│   └── OurTokenTest.t.sol   # Automated tests
+├── Makefile                 # Common tasks and automation
+├── README.md                # Project documentation
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Foundry](https://book.getfoundry.sh/getting-started/installation) (Forge, Cast, Anvil)
+- Node.js & npm (optional, for some workflows)
+- Git
+
+### Installation
+
+Clone the repository and install dependencies:
+
+```bash
+git clone <repo-url>
+cd erc20 token
+forge install
+```
+
+---
 
 ## Usage
 
-### Build
+### Build Contracts
 
-```shell
-$ forge build
+```bash
+forge build
 ```
 
-### Test
+### Run Tests
 
-```shell
-$ forge test
+```bash
+forge test
 ```
 
-### Format
+### Format Code
 
-```shell
-$ forge fmt
+```bash
+forge fmt
 ```
 
-### Gas Snapshots
+### Local Node (Anvil)
 
-```shell
-$ forge snapshot
+Start a local Ethereum node:
+
+```bash
+anvil
 ```
 
-### Anvil
+### Deploy Contracts
 
-```shell
-$ anvil
+Deploy to local network:
+
+```bash
+forge script script/DeployOurToken.s.sol:DeployOurToken --rpc-url http://localhost:8545 --private-key <your_private_key> --broadcast
 ```
 
-### Deploy
+Deploy to Sepolia (update environment variables as needed):
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```bash
+forge script script/DeployOurToken.s.sol:DeployOurToken --rpc-url $SEPOLIA_RPC_URL --account $ACCOUNT --sender $SENDER --etherscan-api-key $ETHERSCAN_API_KEY --broadcast --verify
 ```
 
-### Cast
+### Interact with Contracts (Cast)
 
-```shell
-$ cast <subcommand>
+```bash
+cast <subcommand>
 ```
 
-### Help
+---
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+## Testing
+
+Tests are located in the `test/` directory and cover:
+
+- Token transfers
+- Allowance and approval logic
+- Event emission
+
+Run all tests:
+
+```bash
+forge test
 ```
+
+---
+
+## Deployment
+
+Deployment scripts are in the `script/` directory. Use the provided Makefile for common deployment tasks:
+
+```bash
+make deploy
+```
+
+See the Makefile for more deployment options (e.g., Sepolia, zkSync).
+
+---
+
+## References
+
+- [Foundry Book](https://book.getfoundry.sh/)
+- [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/4.x/)
+- [Ethereum ERC20 Standard](https://eips.ethereum.org/EIPS/eip-20)
+
+---

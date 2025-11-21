@@ -10,8 +10,8 @@ contract OurTokenTest is Test {
 
     address bob = makeAddr("bob");
     address alice = makeAddr("alice");
-    
-     event Transfer(address indexed from, address indexed to, uint256 value);
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
 
     uint256 public constant STARTING_BALANCE = 100 ether;
 
@@ -42,8 +42,8 @@ contract OurTokenTest is Test {
         assertEq(ourToken.balanceOf(alice), transferAmount);
         assertEq(ourToken.balanceOf(bob), STARTING_BALANCE - transferAmount);
     }
-    
-     function testTransferFromWithAllowance() public {
+
+    function testTransferFromWithAllowance() public {
         uint256 amt = 250;
         uint256 initial = ourToken.balanceOf(msg.sender);
         // approve bob to spend amt
